@@ -1,8 +1,10 @@
 # Farpoint
 
-A solitary sun leads you through a corridor of smoke, dust and fine starlight. Sheets of deep blue gas sweep past on either side.
+Fly toward a warm sun through drifting blue and copper dust. Close clouds open around you while distant stars stay nearly still.
 
 ![Farpoint rendered in Metal](Docs/preview.jpg)
+
+[Build checks](Docs/Verification.md) · [Apple TV controls](#apple-tv) · [Mac viewer](#mac-viewer)
 
 ## Mac screen saver
 

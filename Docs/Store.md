@@ -2,7 +2,7 @@
 
 **Steer toward a distant sun**
 
-A solitary sun leads you through a corridor of smoke, dust and fine starlight. Sheets of deep blue gas sweep past on either side. Choose a steady guide star, watch its disk expand as you approach, or move into the shadow of an eclipse.
+Fly toward a warm sun through drifting blue and copper dust. Close clouds open around you while distant stars stay nearly still. Choose a steady guide star, watch its disk expand as you approach, or move into the shadow of an eclipse.
 
 Each frame is drawn live on your device. On Apple TV, press the center of the remote to choose a preset or fine-tune speed, light and color. Start a sleep timer for a quiet wind-down. On Mac, use full screen for an uninterrupted view, or pause and save a frame as a PNG.
 

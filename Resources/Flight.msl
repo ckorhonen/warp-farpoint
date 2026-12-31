@@ -26,135 +26,140 @@ float3 finishColor(float3 rgb, constant FlightUniforms &u) {
 vertex float4 skyVertex(uint v [[vertex_id]]) {
     return float4(float2(v == 1 ? 3. : -1., v == 2 ? 3. : -1.), 0., 1.);
 }
+// Using both channels of the noise field makes each sample a displacement
+// vector. Rotate successive octaves so no grid lines follow the direction of travel.
+float2 gas(texture2d<float> n, float2 x) {
+    float2 f=fract(x);
+    return n.sample(tiled,(floor(x)+f*f*(3.-2.*f)+.5)/256.).xy-.5;
+}
 
-// C1 interpolation in each lattice cell. Rotate each octave to hide the axes.
-float2 smoke(texture2d<float> n, float2 x) {
-    float2 f = fract(x);
-    float2 v = floor(x)+f*f*(3.f-2.f*f);
-    return n.sample(tiled,(v+.5f)/256.f).xy-.5f;
-}
-float2 turbulence(texture2d<float> n, float2 p) {
-    const float2x2 r = float2x2(float2(1.53,1.38),float2(-1.38,1.53));
-    float2 d = smoke(n,p);
-    float a = .54;
-    for (int i=0;i<5;i++) {
-        p = r*p + float2(18.73,31.76);
-        d += a*smoke(n,p);
-        a *= .535;
+float2 eddy(texture2d<float> n,float2 p) {
+    const float2x2 turn=float2x2(float2(1.67,1.21),float2(-1.21,1.67));
+    float2 f=gas(n,p);
+    for (int j=1;j<=5;j++) {
+        p=turn*p+float2(19.17,27.14);
+        f+=gas(n,p)*exp2(-.94*float(j));
     }
-    return d;
+    return f;
 }
-// Sample different depths of a dusty transit corridor. The integrated light
-// is warm near the source and blue in the shadows of the dust lanes.
-float2 focusUV(float t) { return float2(.50+.016*sin(.42*t),.473+.022*cos(.355*t)); }
+float2 focusUV(float t) {
+    return float2(.5)+.006*float2(sin(.35*t)+.4*sin(.76*t),cos(.44*t));
+}
+
 fragment half4 skyFragment(float4 pos [[position]],constant FlightUniforms &u [[buffer(0)]],
                            texture2d<float> noise [[texture(1)]]) {
     float t=u.time+64.*u.epoch;
     float2 p=(pos.xy-u.resolution*focusUV(t))/min(u.resolution.x,u.resolution.y);
-    float r=max(.00001,length(p));
-    float2 d=p/r;
-    float z=log2(.048+r)-.62*t;
-    float a=.48*sin(.34*t)+.23*z;
-    float2 ray=float2(d.x*cos(a)-d.y*sin(a),d.y*cos(a)+d.x*sin(a));
-    float2 mist=turbulence(noise,ray*1.77+float2(.29,.41)*z);
-    float2 bank=turbulence(noise,ray*4.52+mist*.54+float2(.83,-.75)*z);
-    float2 filament=turbulence(noise,ray*10.24+.84*bank+float2(-1.2,1.04)*z);
-    float2 dust=turbulence(noise,ray*33.+.9*filament+float2(.37,-1.78)*z);
-    float mass=.53*mist.x+.31*bank.y+.17*filament.x+.08*dust.y;
-    float fold=.98*smoothstep(-.26,.36,mass)+.18;
-    float frost=smoothstep(-.03,.44,bank.x+.29*mist.y+.4*filament.y);
-    float shadow=smoothstep(-.41,.46,bank.y+.43*filament.x-.2*mist.y);
-    float warm=smoothstep(.1,.61,mist.y+bank.x*.36+.14*filament.y);
-    float3 fog=float3(.045,.105,.185)*fold+float3(.07,.165,.29)*frost;
-    fog*=.37+.79*shadow;
-    fog=mix(fog, float3(.38,.169,.073)*(fold+.27),warm*.88);
-    float sky=smoothstep(.016,.29,r);
-    float3 c=mix(float3(.047,.045,.068),fog,sky)*(.49+.45*fold);
-    c+=float3(.038,.046,.079)*(.62+.43*dust.x)*smoothstep(.08,.32,r);
-    // A progressive approach and an occultation alter the apparent solar disc.
-    float reach=u.mode==1u ? 1.+8.*powr(.5-.5*cos(.33*t),2.25) : (u.mode==2u ? 4.4 : 1.);
-    float disc=r/reach;
-    float3 light=float3(1.,.68,.38)*(.215*exp2(-r*5.)+.34*exp2(-disc*37.)+.64*exp2(-disc*126.));
-    light+=float3(1.3,1.16,.96)*(1.-smoothstep(.005,.008,disc));
-    light+=float3(.24,.14,.12)*exp2(-abs(p.y)*480.-abs(p.x)*15.);
+    float r=length(p);
+    float2 sway=.064*float2(sin(t*.52),cos(t*.61));
+    float blue=powr(.5+.5*sin(.32*t-2.),5.);
+    float3 c=float3(.002,.003,.006)+float3(.006,.054,.154)*blue;
+    // Move through a stack of dust clouds at a fixed world speed. Distant
+    // sheets are finer and slower, close sheets spread across the field of view.
+    // Fade each sheet at both limits, including when the camera crosses it.
+    float travel=t*1.18;
+    for (int i=0;i<6;i++) {
+        float plane=floor(travel)+float(6-i);
+        float z=plane-travel;
+        float2 q=(p*z+sway)*1.37;
+        float2 origin=plane*float2(28.961,-46.328);
+        origin-=floor(origin/256.)*256.;
+        float2 turbulence=eddy(noise,q*.78+origin+float2(.044*t,.023*t));
+        float2 w=q+turbulence*.65;
+        float2 veil=eddy(noise,w*2.4+origin.yx);
+        float2 filament=eddy(noise,w*6.75+veil*.79+origin);
+        float mass=.78*turbulence.x+.47*veil.y+.21*filament.x;
+        float tendril=exp2(-12.*abs(veil.x+.19*filament.y+.23*turbulence.y));
+        float rim=smoothstep(.065,.44,mass+.13*tendril);
+        float3 color=mix(float3(.031,.075,.181),float3(.055,.164,.165),
+                         smoothstep(-.19,.24,turbulence.y+veil.x*.37));
+        color=mix(color,float3(.224,.205,.18),smoothstep(.0,.42,veil.x+turbulence.y*.44));
+        float fire=smoothstep(.29,.65,veil.y-.38*turbulence.y+.29*filament.x);
+        color+=float3(.45,.117,.025)*fire*(.38+.94*tendril);
+        color=mix(color,float3(.048,.143,.36),blue*.79);
+        float weight=smoothstep(.12,1.55,z)*(1.-smoothstep(4.,6.,z));
+        weight*=smoothstep(.13,.89,length(q)+.22*turbulence.y);
+        float depth=weight*(.44+.17*veil.x+.12*filament.y);
+        c=mix(c,color*(.069+.97*rim+.2*tendril*rim),depth);
+    }
+
+    float reach=powr(.5-.5*cos(.26*t),5.);
+    float radius=u.mode==1u ? .0036+.274*reach : (u.mode==2u ? .051 : .0032+.0018*reach);
+    float d=r/radius;
+    float3 halo=float3(.98,.77,.592)*(.192*exp2(-r*10.)+.29*exp2(-r*36.)+.39*exp2(-d*.54));
+    halo+=float3(.072,.053,.043)*exp2(-abs(p.y)*275.-abs(p.x)*11.);
+    float3 sun=float3(1.29,1.16,1.);
+    if(u.mode!=0u && d<1.22) {
+        float2 q=p/radius;
+        float limb=sqrt(saturate(1.-d*d));
+        float2 uv=q/(.58+.42*limb);
+        float2 wind=eddy(noise,uv*4.13+float2(.24*t,.067*t));
+        float2 spot=eddy(noise,uv*22.1+1.8*wind);
+        float hot=.57+.38*wind.y+.38*spot.x;
+        sun=float3(1.3,.48,.13)+float3(.18,.61,.35)*(hot+.16*limb);
+        halo+=float3(1.,.39,.11)*.43*exp2(-abs(d-1.+.019*spot.y)*32.);
+    }
+    float disk=1.-smoothstep(.87,1.11,d);
+    if(u.mode!=0u) disk=1.-smoothstep(.992,1.002,d);
+    c=mix(c+halo*u.glow,sun,disk);
     if(u.mode==2u) {
-        float lunar=length(p-float2(.004*sin(.92*t),.002));
-        light+=float3(1.,.66,.3)*.74*exp2(-abs(lunar-.032)*260.);
-        c=(c+u.glow*light)*smoothstep(.030,.032,lunar);
-    } else c+=u.glow*light;
+        float occult=length(p-float2(.006*sin(.73*t),.002));
+        c*=smoothstep(.052,.054,occult);
+    }
     return half4(half3(finishColor(c,u)),1.);
 }
-float fp_hash(uint x) {
-    x ^= x >> 16;
-    x *= 0x7feb352du;
-    x ^= x >> 15;
-    x *= 0x846ca68bu;
-    return float(x ^ (x >> 16)) * (1.0 / 4294967295.0);
-}
 
-struct FarpointStar {
+uint bits(uint x) {
+    x ^= x >> 16; x *= 0x7feb352du;
+    x ^= x >> 15; x *= 0x846ca68bu;
+    return x ^ (x >> 16);
+}
+float rnd(uint x) { return float(bits(x)>>8) / 16777216.; }
+
+struct Light {
     float4 position [[position]];
     float2 uv;
-    float3 tint [[flat]];
-    float intensity [[flat]];
+    float2 scale [[flat]];
+    float strength [[flat]];
+    float trail [[flat]];
 };
 
-vertex FarpointStar starVertex(uint v [[vertex_id]], uint i [[instance_id]],
-                               constant FlightUniforms &u [[buffer(0)]]) {
-    float t = u.time + 64.0 * u.epoch;
-    uint key = uint(i) * 0x9e3779b9u + 0x3c6ef372u;
-    float rate = mix(.31, .65, fp_hash(key + 3u));
-    float phase = fract(t * rate + fp_hash(key + 7u));
-    float angle = fp_hash(key + 11u) * 6.28318530718;
-    angle += 0.055 * sin(t * 0.23 + fp_hash(key + 13u) * 6.0);
-    float2 direction = float2(cos(angle), sin(angle));
-
-    float2 center=focusUV(t)*u.resolution;
-    float unit=min(u.resolution.x,u.resolution.y);
-    float headRadius=unit*(.018+powr(phase,2.15)*1.64);
-    float tailRadius=headRadius*(1.-mix(.038,.29,fp_hash(key+17u)));
-    float2 head = center + direction * headRadius;
-    float2 tail = center + direction * tailRadius;
-    float2 along = normalize(head - tail);
-    float2 across = float2(-along.y, along.x);
-
-    float2 corner = float2(float(v & 1u), float(v >> 1u));
-    float2 endpoint = mix(tail, head, corner.x);
-    float width = max(1.,unit/680.)*mix(.72,1.26, powr(fp_hash(key + 19u), 2.2));
-    endpoint += across * ((corner.y * 2.0 - 1.0) * width);
-    float2 clip = endpoint / max(1.0, u.resolution) * 2.0 - 1.0;
-
-    float warm = step(0.84, fp_hash(key + 23u));
-    float3 tint = mix(float3(0.42, 0.72, 1.0), float3(1.0, 0.53, 0.18), warm);
-    float pulse = 0.72 + 0.28 * sin(t * (2.0 + fp_hash(key + 29u) * 3.0) + fp_hash(key + 31u) * 6.0);
-    float intensity = mix(.20, 1.0, powr(fp_hash(key + 37u), 5.3)) * pulse;
-    intensity *= mix(0.74, 1.48, clamp((u.glow - 0.4) / 1.2, 0.0, 1.0));
-
-    FarpointStar out;
-    out.position = float4(clip * float2(1.0, -1.0), 0.0, 1.0);
-    out.uv = float2(corner.x, corner.y * 2.0 - 1.0);
-    out.tint = tint;
-    out.intensity = intensity * smoothstep(.09,.44,phase) * (1.-smoothstep(.92,1.,phase));
-
-    // Density changes occupancy, not just brightness.  Cull to an offscreen
-    // clip position so the fixed instance budget remains cheap at low density.
-    float keep = clamp(u.density * .23, .065, .52);
-    if (fp_hash(key + 41u) > keep || intensity < 0.006) {
-        out.position = float4(2.4, 2.4, 0.0, 1.0);
-    }
-    return out;
+vertex Light starVertex(uint v [[vertex_id]], uint i [[instance_id]],constant FlightUniforms &u [[buffer(0)]]) {
+    uint id=bits(i+794173u);
+    float t=u.time+u.epoch*64.f;
+    float size=min(u.resolution.x,u.resolution.y);
+    bool fast=rnd(id+7u)>.81;
+    float phase=t*(fast?mix(.34,.74,rnd(id+2u)):mix(.028,.067,rnd(id+2u)))+rnd(id);
+    uint seed=bits(id+uint(phase)*112619u);
+    float age=fract(phase);
+    float a=6.2831853*rnd(seed+1u);
+    float2 dir=float2(cos(a),sin(a));
+    float2 perp=float2(-dir.y,dir.x);
+    float base=powr(rnd(seed+6u),4.);
+    float r=fast?.052*exp2(age*5.28):.09+1.45*sqrt(age);
+    float lum=(.068+.588*base)*smoothstep(.04,.33,age)*(1.-smoothstep(.88,1.,age));
+    float width=size*(fast?(.0005+.0022*r*base):(.00047+.00077*base));
+    float dist=fast?size*r*(.12+.35*rnd(seed+2u)):.001;
+    float reach=max(2.,width*4.);
+    float2 corner=float2(float(v&1u),float(v>>1u)*2.-1.);
+    float along=mix(-reach,dist+reach,corner.x);
+    float2 pixel=u.resolution*focusUV(t)+dir*(r*size-dist+along)+perp*corner.y*reach;
+    Light o;
+    o.position=float4((pixel/u.resolution*2.-1.)*float2(1.,-1.),0.,1.);
+    o.uv=float2(along,corner.y*reach);
+    o.scale=float2(dist,width);
+    o.strength=lum;
+    o.trail=fast?1.:0.;
+    if (rnd(id+5u) > u.density*.57 || lum<.003) o.position=float4(2.,2.,0.,1.);
+    return o;
 }
-
-fragment half4 starFragment(FarpointStar in [[stage_in]],
-                            constant FlightUniforms &u [[buffer(0)]]) {
-    float along = in.uv.x;
-    float edge = 1.0 - smoothstep(0.55, 1.0, abs(in.uv.y));
-    float taper = smoothstep(0.0, 0.10, along) * (1.0 - smoothstep(0.82, 1.0, along));
-    float core = exp2(-in.uv.y * in.uv.y * 7.0);
-    float halo = exp2(-in.uv.y * in.uv.y * 1.45);
-    float trail = in.intensity * taper * (0.78 * core + 0.22 * halo) * edge;
-    float3 color = finishColor(max(in.tint * trail, float3(0.0)), u);
-    // The pass is additive under the host blend state; zero alpha keeps trails
-    // from darkening the nebula while still allowing their RGB to accumulate.
-    return half4(half3(clamp(color, 0.0, 1.0)), 0.0);
+fragment half4 starFragment(Light in [[stage_in]],constant FlightUniforms &u [[buffer(0)]]) {
+    float x=saturate(in.uv.x/in.scale.x);
+    float width=in.scale.y;
+    float blur=sqrt(.26+width*width);
+    float d=length(float2(in.uv.x-in.scale.x*x,in.uv.y))/blur;
+    float3 tint=mix(float3(.90,.94,1.),mix(float3(1.,.932,.755),float3(.736,.322,.19),smoothstep(.63,1.,x)),in.trail);
+    float falloff=mix(1.,smoothstep(0.,.32,x)*(1.-smoothstep(.55,1.,x)),in.trail);
+    float energy=exp2(-1.88*d*d)+.18*u.glow*exp2(-.28*d*d);
+    return half4(half3(finishColor(tint*in.strength*energy*width/blur*falloff,u)),0.);
 }
