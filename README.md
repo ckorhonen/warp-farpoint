@@ -2,11 +2,11 @@
 
 Fly into rolling blue and copper clouds. Dark folds open around you, and the nearest wisps curl past as you approach a small sun.
 
-**[Download Farpoint for macOS](https://github.com/ckorhonen/warp-farpoint/releases/latest/download/farpoint-macOS.zip)** · [15-second preview](https://github.com/ckorhonen/warp-farpoint/releases/latest/download/farpoint-1080p60.mp4) · [Disk image and checksums](https://github.com/ckorhonen/warp-farpoint/releases/latest)
+**[Download Farpoint for macOS](https://github.com/ckorhonen/warp-farpoint/releases/latest/download/farpoint-macOS.zip)** · [Watch 1.0 (MP4)](https://github.com/ckorhonen/warp-farpoint/releases/latest/download/farpoint-1080p60.mp4) · [Disk image and checksums](https://github.com/ckorhonen/warp-farpoint/releases/latest)
 
-The image below shows the [1.1 preview](https://github.com/ckorhonen/warp-farpoint/releases/tag/mac-v1.1.0-rc.6). The stable download is version 1.0.
+**[Watch 1.1 (MP4)](https://github.com/ckorhonen/warp-farpoint/releases/download/mac-v1.1.0-rc.6/farpoint-1080p60.mp4)** · [Download the 1.1 preview](https://github.com/ckorhonen/warp-farpoint/releases/tag/mac-v1.1.0-rc.6) · The image below shows this version.
 
-![Farpoint rendered in Metal](Docs/preview.jpg)
+[![Farpoint rendered in Metal. Watch the 15-second preview.](Docs/preview.jpg)](https://github.com/ckorhonen/warp-farpoint/releases/download/mac-v1.1.0-rc.6/farpoint-1080p60.mp4)
 
 [Build checks](Docs/Verification.md) · [Apple TV controls](#apple-tv) · [Mac viewer](#mac-viewer)
 
