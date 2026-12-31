@@ -71,28 +71,37 @@ fragment half4 skyFragment(float4 pos [[position]],
     float t = u.time + 64.0 * u.epoch;
     float2 focus = fpFocus(t);
     float2 p = (pos.xy - u.resolution * focus) / min(u.resolution.x, u.resolution.y);
-    float2 drift = float2(0.064 * sin(t * 0.19), 0.049 * cos(t * 0.23));
-    float2x2 tumble = float2x2(float2(cos(t * 0.041), -sin(t * 0.041)),
-                               float2(sin(t * 0.041),  cos(t * 0.041)));
-
-    // Advect blue gas in depth. Each sheet expands and deforms as the
-    // camera approaches, with its own scattering, dust and back lighting.
-    float travel=t*1.55+.15*sin(1.6*t);
+    // Fixed parcels in the flight volume. As each distance z closes, a ray
+    // spans less of the cloud in world space and its detail grows on screen.
+    float travel=t*1.83+.21*sin(1.32*t);
     float radiusFromSun=length(p);
     float3 c=float3(.006,.013,.026);
-    for (int i=0; i<6; ++i) {
-        float plane=floor(travel)+float(6-i);
+    float dark=0.;
+    for (int i=0; i<7; ++i) {
+        float plane=floor(travel)+float(7-i);
         float z=plane-travel;
         float2 salt=fmod(plane*float2(37.7,57.9),256.);
         float2 wind=fpNoise(noise,salt);
-        float2 uv=tumble*(p*(.67+.64*z)+drift)+salt+(z-2.7)*wind*.33;
-        float2 eddy=fpEddy(noise,uv*1.12+float2(.081*t,-.09*t));
-        float2 roll=fpEddy(noise,uv*2.43+.71*eddy+wind*.64*z);
-        float2 billow=fpEddy(noise,uv*.94+1.08*eddy+.37*roll);
-        float2 fiber=fpEddy(noise,uv*4.63+2.*billow+.86*roll);
+        float approach=1.-smoothstep(.28,5.3,z);
+        float2 world=p*(.103+.856*z);
+        // Local vortices carry a parcel's edges with it. The spin falls off
+        // with squared distance, so the shear rolls up the outer wisps.
+        float2 delta=world-1.91*wind;
+        float turn=dot(float2(1.,-.92),wind)*3.32*approach*exp2(-1.75*dot(delta,delta));
+        // The far field drifts a little while the closest layer opens
+        // radially. This separates the velocities of foreground and sky.
+        float2 uv=world+salt+.031*z*wind+.058*(1.-approach)*float2(sin(.7*t),cos(.47*t));
+        uv+=delta*(cos(turn)-1.)+float2(-delta.y,delta.x)*sin(turn);
+        float2 eddy=fpEddy(noise,uv*1.12+wind*.125*z);
+        float2 curl=float2(-eddy.y,eddy.x);
+        float2 vortex=fpNoise(noise,uv*1.85+eddy+.12*wind*z);
+        curl+=.41*float2(-vortex.y,vortex.x);
+        float2 roll=fpEddy(noise,uv*2.43+.65*eddy+.57*approach*curl);
+        float2 billow=fpEddy(noise,uv*.94+.94*eddy+.35*roll+.38*approach*curl);
+        float2 fiber=fpEddy(noise,uv*4.63+1.73*billow+.86*roll+.37*curl);
         float gas=.68*billow.x+.44*eddy.y+.35*roll.y+.13*fiber.x;
-        float layer=smoothstep(.0,1.28,z)*(1.-smoothstep(4.1,6.,z));
-        float dust=smoothstep(.05,.37,-gas+.23*eddy.x);
+        float layer=smoothstep(.04,.82,z)*(1.-smoothstep(4.1,7.,z));
+        float dust=smoothstep(.04,.37,-gas+.23*eddy.x);
         float fade=smoothstep(0.,.56,radiusFromSun+.26*eddy.x+.1*roll.y);
         float rim=exp2(-abs(gas-.105)*13.);
         float scattered=smoothstep(-.071,.585,gas+.19*billow.y)*(.74+.55*roll.x+.48*fiber.x);
@@ -100,21 +109,13 @@ fragment half4 skyFragment(float4 pos [[position]],
         float copper=smoothstep(.27,.68,eddy.x+.42*roll.x+.54*wind.x);
         float3 radiance=mix(float3(.045,.104,.285),float3(.031,.258,.424),cold);
         radiance=mix(radiance,float3(.46,.191,.085),.94*copper);
-        float3 glow=radiance*(.036+.89*scattered+.195*rim*(.56+eddy.y));
-        c=c*(1.-dust*layer*.71)+glow*(.29+.71*fade)*layer;
+        float silver=exp2(-abs(gas-.021)*22.)*smoothstep(-.3,.49,roll.x+.54*fiber.y);
+        float3 glow=radiance*(.029+.73*scattered+.197*rim*(.56+eddy.y));
+        glow+=float3(.057,.092,.139)*silver*approach;
+        float extinction=layer*dust*(.62+.33*approach);
+        c=c*(1.-extinction)+glow*(.29+.71*fade)*layer;
+        dark+=extinction*approach*(1.-dark);
     }
-
-    // A closer, optically dense bank drifts across the flight path.
-    // Exposed edges pick up light and the folds behind them fall into shadow.
-    float2 front=tumble*p*1.64+float2(t*.35+.14*sin(t*.64),-.197*t);
-    float2 swirls=fpEddy(noise,front*1.9+drift*4.);
-    float2 creases=fpEddy(noise,front*3.92+swirls*1.25+float2(.16*t,-.22*t));
-    float2 cloud=fpEddy(noise,front+swirls*.41+creases*.19);
-    float fog=cloud.x+.32*swirls.y+.14*creases.x+.081*sin(1.45*t);
-    float dark=smoothstep(.124,.409,fog);
-    float rim=exp2(-abs(fog-.048)*14.)*smoothstep(-.24,.39,creases.y+.32*swirls.x);
-    c+=rim*float3(.024,.066,.111)*(.74+.61*cloud.y);
-    c*=1.-.945*dark;
     c*=1.-.22*smoothstep(.57,1.26,radiusFromSun);
 
     // Destination contract: Distant is a pinprick, Approach expands toward a

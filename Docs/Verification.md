@@ -1,6 +1,6 @@
-# Farpoint 1.1 preview 5 verification
+# Farpoint 1.1 preview 6 verification
 
-Xcode 27.3 built version 1.1 (build 6) of the Mac viewer, tvOS device and simulator Release targets from clean exports. The Mac screen saver and both apps use the same [Metal program](../Resources/Flight.msl).
+Xcode 27.3 built version 1.1 (build 7) of the Mac viewer, tvOS device and simulator Release targets from clean exports. The Mac screen saver and both apps use the same [Metal program](../Resources/Flight.msl).
 
 | Check | Result |
 | --- | --- |
@@ -13,6 +13,6 @@ Xcode 27.3 built version 1.1 (build 6) of the Mac viewer, tvOS device and simula
 
 [Remote controls](controls.jpg) · [Default flight](preview.jpg)
 
-Metal source SHA-256 `f6eb05a2b2539cb9a065d7846e8a5506dc905544ff528886bbd799a9f273fc74`
+Metal source SHA-256 `5530c9b5569890d5d1e3358f3295b18d71a5847f6598c136e5d48ce5481e79d0`
 
-Rendered 900 frames at 1920 × 1080. Mean GPU time 2.857 ms. The timing covers GPU execution during offscreen capture on the development Mac. A physical Apple TV, a physical Siri Remote, an Intel Mac, installation through System Settings and the Mac save panel remain untested.
+Rendered 900 frames at 1920 × 1080. Mean GPU time 2.586 ms. The timing covers GPU execution during offscreen capture on the development Mac. A physical Apple TV, a physical Siri Remote, an Intel Mac, installation through System Settings and the Mac save panel remain untested.
