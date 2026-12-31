@@ -1,6 +1,6 @@
 # Farpoint
 
-Fly toward a distant sun as blue and copper clouds open around it. Fine points of starlight slide past slowly until a closer star cuts across the view.
+Fly toward a distant sun through dark blue clouds. Streams of starlight break into uneven bursts and sweep past from different angles.
 
 ![Farpoint rendered in Metal](Docs/preview.jpg)
 

@@ -66,36 +66,51 @@ float2 fpFocus(float t) {
                                          cos(t * 0.43));
 }
 
+// A jump phase with a dark throat and broken bands of light. Each depth layer
+// twists at a slightly different rate, so the field keeps its forward axis
+// while avoiding a repeated radial texture.
+float2 fpVortex(float2 p, float t, float scale) {
+    float r = length(p);
+    float a = atan2(p.y, p.x);
+    float twist = scale * (0.72 * sin(t * 0.33 + r * 7.8)
+                         + 0.31 * sin(t * 0.71 - r * 19.0)
+                         + 0.17 * sin(t * 1.23 + a * 3.0));
+    return float2(cos(a + twist), sin(a + twist)) * r;
+}
+
 fragment half4 skyFragment(float4 pos [[position]],
                            constant FlightUniforms &u [[buffer(0)]],
                            texture2d<float> noise [[texture(1)]]) {
     float t = u.time + 64.0 * u.epoch;
     float2 focus = fpFocus(t);
     float2 p = (pos.xy - u.resolution * focus) / min(u.resolution.x, u.resolution.y);
-    float2 drift = float2(0.035 * sin(t * 0.19), 0.027 * cos(t * 0.23));
-    float2x2 tumble = float2x2(float2(cos(t * 0.018), -sin(t * 0.018)),
-                               float2(sin(t * 0.018),  cos(t * 0.018)));
+    float2 drift = float2(0.064 * sin(t * 0.19), 0.049 * cos(t * 0.23));
+    float2x2 tumble = float2x2(float2(cos(t * 0.041), -sin(t * 0.041)),
+                               float2(sin(t * 0.041),  cos(t * 0.041)));
 
     // Eight depth slices give the gas parallax without a radial “painted on”
     // pattern. Near slices are broad and soft; distant slices are fine and
     // faint. The camera advances through them continuously.
-    float travel = t * 1.29;
-    float3 c = float3(0.0015, 0.0032, 0.008);
+    float travel = t * 1.83 + .195*sin(1.95*t);
+    float3 c = float3(0.0008, 0.0017, 0.004);
     for (int i = 0; i < 8; ++i) {
         float plane = floor(travel) + float(8 - i);
         float z = plane - travel;
-        float scale = 0.24 + 0.245 * z;
-        float2 q = tumble * (p * scale + drift * (0.5 + 0.1 * z));
+        float scale = 0.22 + 0.285 * z;
+        float2 warp = fpEddy(noise, p * (1.75 + .17 * z) + float2(t * .13 + plane * .71, -t * .09 - plane * .53));
+        float2 q = tumble * (p * scale + drift * (0.5 + 0.1 * z) + warp * (.082 + .024 * z));
+        q += .075 * fpEddy(noise, q * 3.1 + float2(-t*.21, t*.17));
         float2 origin = fmod(plane * float2(31.7, -47.9),256.) + float2(t * 0.021, -t * 0.013);
         float2 broad = fpEddy(noise, q * 0.72 + origin);
         float2 mid = fpEddy(noise, q * 2.30 + origin.yx * 0.73 + broad * 0.42);
         float2 strand = q * 6.10 + origin * 0.37 + mid * 0.55;
         float2 fine = fpNoise(noise, strand) + 0.48 * fpNoise(noise, strand * 2.15);
 
-        float mass = 0.72 * broad.x + 0.43 * mid.y + 0.18 * fine.x;
-        float lane = smoothstep(-0.14, 0.34, mass + 0.20 * sin(q.x * 2.0 + q.y * 1.3));
-        float filament = exp2(-13.0 * abs(mid.x + 0.22 * fine.y + 0.16 * broad.y));
-        float bright = lane * (0.35 + 0.65 * filament);
+        float mass = 0.62 * broad.x + 0.47 * mid.y + 0.26 * fine.x;
+        float lane = smoothstep(-0.10, 0.26, mass + 0.24 * sin(q.x * 2.4 + q.y * 1.6));
+        float filament = exp2(-17.0 * abs(mid.x + 0.30 * fine.y + 0.19 * broad.y));
+        float fold = exp2(-8.0 * abs(broad.y - 0.35 * mid.x));
+        float bright = lane * (0.33 + 0.39 * filament + 0.21 * fold);
 
         float3 blue = mix(float3(0.011, 0.035, 0.083),
                           float3(0.025, 0.115, 0.185),
@@ -111,7 +126,7 @@ fragment half4 skyFragment(float4 pos [[position]],
         // so the destination remains readable through the gas.
         float slice = smoothstep(0.07, 0.70, z) * (1.0 - smoothstep(6.3, 8.0, z));
         float axis = smoothstep(0.018, 0.19, length(q));
-        float depth = slice * (0.055 + 0.54 * bright) * (0.52 + 0.48 * axis);
+        float depth = slice * (0.035 + 0.50 * bright) * (0.42 + 0.58 * axis);
         c = mix(c, c + color * (0.31 + 1.12 * bright), saturate(depth));
     }
 
@@ -119,7 +134,13 @@ fragment half4 skyFragment(float4 pos [[position]],
     // separate cards at wide aspect ratios.
     float2 veil = fpEddy(noise, tumble * (p * 1.23 + drift) + float2(t * 0.018, -t * 0.011));
     float veilMass = smoothstep(-0.20, 0.34, veil.x + 0.30 * veil.y);
+    float2 vortex = fpVortex(p * 3.4, t, 0.22);
+    float radial = length(p);
+    float irregular = fpNoise(noise, vortex * 3.9 + float2(t*.27, -t*.19)).x;
+    float shock = powr(saturate(.46 + .71 * veil.x + .37 * veil.y + .25 * irregular), 4.0)
+                * smoothstep(.045, .90, radial) * (1.0 - .45 * smoothstep(.86, 1.24, radial));
     c += veilMass * float3(0.005, 0.014, 0.032);
+    c += float3(.10, .17, .23) * shock * (0.52 + .48 * sin(t * 1.7 + vortex.x * 4.0));
     c *= 1.0 - 0.22 * smoothstep(0.55, 1.12, length(p * float2(0.82, 1.0)));
 
     // Destination contract: Distant is a pinprick, Approach expands toward a
@@ -166,29 +187,50 @@ vertex Light starVertex(uint v [[vertex_id]], uint i [[instance_id]],constant Fl
     uint id=fpBits(i+794173u);
     float t=u.time+u.epoch*64.f;
     float size=min(u.resolution.x,u.resolution.y);
-    bool fast=fpHash(id+7u)>.857;
-    float phase=t*(fast?mix(.246,.587,fpHash(id+2u)):mix(.019,.047,fpHash(id+2u)))+fpHash(id);
-    uint seed=fpBits(id+uint(phase)*112619u);
+    // A spray shares a heading, a launch time and a travelling pocket of
+    // haze. Reseed the entire spray after the last fragment has cleared.
+    bool spray=i<1190u;
+    uint packet=spray?fpBits(i/34u+18211u):id;
+    bool fast=spray || fpHash(id+7u)>.68;
+    float phase=t*(fast?mix(.39,1.05,fpHash(packet+2u)):mix(.021,.068,fpHash(id+2u)))+fpHash(packet);
+    uint group=fpBits(packet+uint(phase)*112619u);
+    uint seed=fpBits(id+uint(phase)*35449u);
     float age=fract(phase);
-    float a=6.2831853*fpHash(seed+1u);
-    float2 dir=float2(cos(a),sin(a));
-    float2 perp=float2(-dir.y,dir.x);
-    float base=powr(fpHash(seed+6u),4.);
-    float r=fast?.052*exp2(age*5.28):.09+1.45*sqrt(age);
-    float lum=(.086+.624*base)*smoothstep(.04,.33,age)*(1.-smoothstep(.88,1.,age));
-    float width=size*(fast?(.00053+.00187*r*base):(.00047+.00077*base));
-    float dist=fast?size*r*(.099+.29*fpHash(seed+2u)):.001;
-    float reach=max(2.,width*4.);
+    float scatter=fpHash(seed+9u)-.5;
+    float heading=6.2831853*fpHash(group+1u);
+    float a=heading;
+    if(spray) {
+        a+=scatter*(.082+.23*fpHash(group+6u));
+        a+=.34*sin(age*3.33+heading)+.08*sin(t*2.18+heading);
+    } else {
+        a+=.058*sin(.82*t+heading);
+    }
+    float base=powr(fpHash(seed+6u),2.42);
+    float r=fast?.033*exp2(age*6.41):.057+1.57*sqrt(age);
+    if(spray) r*=.52+1.21*fpHash(seed+7u);
+    float lum=(.175+.84*base)*smoothstep(.018,.20,age)*(1.-smoothstep(.87,1.,age));
+    lum*=.77+.23*sin(t*(1.2+fpHash(seed+4u)*2.3)+fpHash(seed+10u)*6.28);
+    if(spray) lum*=.27+.94*powr(fpHash(group+7u),1.36);
+    float width=size*(fast?(.00054+.0023*r*base):(.00058+.00078*base));
+    float exposure=spray?mix(.024,.227,fpHash(seed+2u)):mix(.18,.53,fpHash(seed+2u));
+    float dist=fast?size*r*exposure:.001;
+    float reach=max(2.,width*5.2);
     float2 corner=float2(float(v&1u),float(v>>1u)*2.-1.);
     float along=mix(-reach,dist+reach,corner.x);
-    float2 pixel=u.resolution*fpFocus(t)+dir*(r*size-dist+along)+perp*corner.y*reach;
+    float2 chaos=float2(sin(1.71*t+fpHash(seed+15u)*6.28),cos(1.94*t+fpHash(seed+17u)*6.28));
+    chaos*=size*r*(spray?.028:.009);
+    float2 dir=float2(cos(a),sin(a));
+    float curl=spray?.19*cos(age*3.33+heading):.041*sin(t+heading);
+    float2 tangent=float2(cos(a+curl),sin(a+curl));
+    float2 perp=float2(-tangent.y,tangent.x);
+    float2 pixel=u.resolution*fpFocus(t)+dir*r*size+tangent*(along-dist)+perp*corner.y*reach+chaos;
     Light o;
     o.position=float4((pixel/u.resolution*2.-1.)*float2(1.,-1.),0.,1.);
     o.uv=float2(along,corner.y*reach);
     o.scale=float2(dist,width);
     o.strength=lum;
     o.trail=fast?1.:0.;
-    if (fpHash(id+5u) > u.density*.63 || lum<.003) o.position=float4(2.,2.,0.,1.);
+    if (fpHash(id+5u) > u.density*.657 || lum<.003) o.position=float4(2.,2.,0.,1.);
     return o;
 }
 fragment half4 starFragment(Light in [[stage_in]],constant FlightUniforms &u [[buffer(0)]]) {
@@ -196,8 +238,8 @@ fragment half4 starFragment(Light in [[stage_in]],constant FlightUniforms &u [[b
     float width=in.scale.y;
     float blur=sqrt(.26+width*width);
     float d=length(float2(in.uv.x-in.scale.x*x,in.uv.y))/blur;
-    float3 tint=mix(float3(.90,.94,1.),mix(float3(.906,.963,1.),float3(.564,.631,.79),smoothstep(.63,1.,x)),in.trail);
+    float3 tint=mix(float3(.90,.94,1.),mix(float3(.852,.855,1.),float3(.637,.583,.819),smoothstep(.63,1.,x)),in.trail);
     float falloff=mix(1.,smoothstep(0.,.32,x)*(1.-smoothstep(.55,1.,x)),in.trail);
-    float energy=exp2(-1.88*d*d)+.18*u.glow*exp2(-.28*d*d);
+    float energy=exp2(-1.88*d*d)+.245*u.glow*exp2(-.28*d*d);
     return half4(half3(finishColor(tint*in.strength*energy*width/blur*falloff,u)),0.);
 }
