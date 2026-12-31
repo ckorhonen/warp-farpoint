@@ -1,0 +1,569 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		092A5ED1ED70D88B99C17032 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5868513EC6BDA979293CEE4C /* PrivacyInfo.xcprivacy */; };
+		180A3CDB426DB13F14C84A97 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5868513EC6BDA979293CEE4C /* PrivacyInfo.xcprivacy */; };
+		3141691D7E08B047905A11D5 /* FlightView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6F4C5E422FF0F403B781F8 /* FlightView.swift */; };
+		331B3F258A46E74568795923 /* Branding.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1B045F1A5D578844664E02C8 /* Branding.xcassets */; };
+		3420F0B11D72EFA5B18AEEC4 /* FlightTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A04AF78996B80556D02627BC /* FlightTests.swift */; };
+		3EA8E0CA2EC67B91AD9ABBBE /* FlightRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB755AA15A302D9ABEDA5950 /* FlightRenderer.swift */; };
+		4661C4E9C49BAD903B66A669 /* Flight.msl in Resources */ = {isa = PBXBuildFile; fileRef = 2816E4E1ED2EE78530840D3D /* Flight.msl */; };
+		6A31AF5435727F13B70C2C46 /* Flight.msl in Resources */ = {isa = PBXBuildFile; fileRef = 2816E4E1ED2EE78530840D3D /* Flight.msl */; };
+		6F3DD1215377AC473588742D /* FrameExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6282DF5C0BB802541186F60 /* FrameExporter.swift */; };
+		77B6D69AC9B756FC655FB4F2 /* FlightRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB755AA15A302D9ABEDA5950 /* FlightRenderer.swift */; };
+		7E64FB83FD1ABE2E8D8D416D /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51F94F82EC73158038351015 /* Session.swift */; };
+		8CCEFC345B13987B95F19C98 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E43840FF5DAD398200EC6E66 /* Assets.xcassets */; };
+		939706B743772678F8BC4C8D /* MetalSurfaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE023AB5990FB3972106906D /* MetalSurfaceView.swift */; };
+		C8072EE5DDE39AF14B6F6DAB /* ViewerRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28BD8A0465A8ADCE6AFB0514 /* ViewerRootView.swift */; };
+		CE9F36895DC0B5C53F17A7C8 /* ViewerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ACFE881B40C9E16AFD71617 /* ViewerModel.swift */; };
+		D390D085D2B025DD35A7B7DE /* ViewerWindowBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C131CBB44E2CDF965274EB6 /* ViewerWindowBridge.swift */; };
+		F712890BEA86BA4A47B06F73 /* ViewerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F142EDD10A57C1AA39B0CC1 /* ViewerApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D41B09E01D922512EA3AD979 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 623A75516154D80159F4FF8D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 35F905B2DFB327AB4780F30B;
+			remoteInfo = Farpoint;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0B6F4C5E422FF0F403B781F8 /* FlightView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightView.swift; sourceTree = "<group>"; };
+		1B045F1A5D578844664E02C8 /* Branding.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Branding.xcassets; sourceTree = "<group>"; };
+		2816E4E1ED2EE78530840D3D /* Flight.msl */ = {isa = PBXFileReference; path = Flight.msl; sourceTree = "<group>"; };
+		28BD8A0465A8ADCE6AFB0514 /* ViewerRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerRootView.swift; sourceTree = "<group>"; };
+		2F142EDD10A57C1AA39B0CC1 /* ViewerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerApp.swift; sourceTree = "<group>"; };
+		3C131CBB44E2CDF965274EB6 /* ViewerWindowBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerWindowBridge.swift; sourceTree = "<group>"; };
+		3F967832C83AC4546FA92348 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		51F94F82EC73158038351015 /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
+		5868513EC6BDA979293CEE4C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		8ACFE881B40C9E16AFD71617 /* ViewerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerModel.swift; sourceTree = "<group>"; };
+		8BF7C62AB80D320D4F987317 /* Viewer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Viewer.entitlements; sourceTree = "<group>"; };
+		9D5983ABF3BABA6D3DC716CE /* FarpointUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FarpointUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A04AF78996B80556D02627BC /* FlightTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightTests.swift; sourceTree = "<group>"; };
+		A6282DF5C0BB802541186F60 /* FrameExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameExporter.swift; sourceTree = "<group>"; };
+		DE023AB5990FB3972106906D /* MetalSurfaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalSurfaceView.swift; sourceTree = "<group>"; };
+		E43840FF5DAD398200EC6E66 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E9E30EA6A5CB65BDD6E43452 /* Farpoint.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Farpoint.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EB755AA15A302D9ABEDA5950 /* FlightRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightRenderer.swift; sourceTree = "<group>"; };
+		FB7A818AC9937FC4228D4208 /* FarpointMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FarpointMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		67976FB643801527B5E27AC5 /* Viewer */ = {
+			isa = PBXGroup;
+			children = (
+				E43840FF5DAD398200EC6E66 /* Assets.xcassets */,
+				A6282DF5C0BB802541186F60 /* FrameExporter.swift */,
+				DE023AB5990FB3972106906D /* MetalSurfaceView.swift */,
+				8BF7C62AB80D320D4F987317 /* Viewer.entitlements */,
+				2F142EDD10A57C1AA39B0CC1 /* ViewerApp.swift */,
+				8ACFE881B40C9E16AFD71617 /* ViewerModel.swift */,
+				28BD8A0465A8ADCE6AFB0514 /* ViewerRootView.swift */,
+				3C131CBB44E2CDF965274EB6 /* ViewerWindowBridge.swift */,
+			);
+			path = Viewer;
+			sourceTree = "<group>";
+		};
+		874E31343AFC6C2133CFC1EE /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				2816E4E1ED2EE78530840D3D /* Flight.msl */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		CB9466FF852B5270B5AE2024 = {
+			isa = PBXGroup;
+			children = (
+				874E31343AFC6C2133CFC1EE /* Resources */,
+				D2EB070A0D37B7A6CACE1D08 /* Shared */,
+				E72613E196D97A9DA4B648D9 /* TV */,
+				EF5AF36291B03B67990D503B /* TVTests */,
+				67976FB643801527B5E27AC5 /* Viewer */,
+				D69CDBADB63266E3080D7CF1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D2EB070A0D37B7A6CACE1D08 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				EB755AA15A302D9ABEDA5950 /* FlightRenderer.swift */,
+				5868513EC6BDA979293CEE4C /* PrivacyInfo.xcprivacy */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		D69CDBADB63266E3080D7CF1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E9E30EA6A5CB65BDD6E43452 /* Farpoint.app */,
+				FB7A818AC9937FC4228D4208 /* FarpointMac.app */,
+				9D5983ABF3BABA6D3DC716CE /* FarpointUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E72613E196D97A9DA4B648D9 /* TV */ = {
+			isa = PBXGroup;
+			children = (
+				1B045F1A5D578844664E02C8 /* Branding.xcassets */,
+				0B6F4C5E422FF0F403B781F8 /* FlightView.swift */,
+				3F967832C83AC4546FA92348 /* Info.plist */,
+				51F94F82EC73158038351015 /* Session.swift */,
+			);
+			path = TV;
+			sourceTree = "<group>";
+		};
+		EF5AF36291B03B67990D503B /* TVTests */ = {
+			isa = PBXGroup;
+			children = (
+				A04AF78996B80556D02627BC /* FlightTests.swift */,
+			);
+			path = TVTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1BC0521B917CFBE34757B36E /* FarpointUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C29A02D62E36A00CA2398D10 /* Build configuration list for PBXNativeTarget "FarpointUITests" */;
+			buildPhases = (
+				4F133C964965032C146A2A77 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				31BA5687149756C553C78AE8 /* PBXTargetDependency */,
+			);
+			name = FarpointUITests;
+			packageProductDependencies = (
+			);
+			productName = FarpointUITests;
+			productReference = 9D5983ABF3BABA6D3DC716CE /* FarpointUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		35F905B2DFB327AB4780F30B /* Farpoint */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6E92157A10BE554037091F0D /* Build configuration list for PBXNativeTarget "Farpoint" */;
+			buildPhases = (
+				0889843C5E9F63359757B378 /* Sources */,
+				208883E83C0CECB18C89CBCA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Farpoint;
+			packageProductDependencies = (
+			);
+			productName = Farpoint;
+			productReference = E9E30EA6A5CB65BDD6E43452 /* Farpoint.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8AC39FB5CBA62B07600212F2 /* FarpointMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 84E5A02BB62E51C880216227 /* Build configuration list for PBXNativeTarget "FarpointMac" */;
+			buildPhases = (
+				60711A311A54BAE24C7D2221 /* Sources */,
+				3C0EC034AE1E6D0599905554 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FarpointMac;
+			packageProductDependencies = (
+			);
+			productName = FarpointMac;
+			productReference = FB7A818AC9937FC4228D4208 /* FarpointMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		623A75516154D80159F4FF8D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					1BC0521B917CFBE34757B36E = {
+						TestTargetID = 35F905B2DFB327AB4780F30B;
+					};
+				};
+			};
+			buildConfigurationList = 3AD17E40B5C8AA84730E56C8 /* Build configuration list for PBXProject "Farpoint" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = CB9466FF852B5270B5AE2024;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D69CDBADB63266E3080D7CF1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				35F905B2DFB327AB4780F30B /* Farpoint */,
+				8AC39FB5CBA62B07600212F2 /* FarpointMac */,
+				1BC0521B917CFBE34757B36E /* FarpointUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		208883E83C0CECB18C89CBCA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				331B3F258A46E74568795923 /* Branding.xcassets in Resources */,
+				4661C4E9C49BAD903B66A669 /* Flight.msl in Resources */,
+				092A5ED1ED70D88B99C17032 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3C0EC034AE1E6D0599905554 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8CCEFC345B13987B95F19C98 /* Assets.xcassets in Resources */,
+				6A31AF5435727F13B70C2C46 /* Flight.msl in Resources */,
+				180A3CDB426DB13F14C84A97 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0889843C5E9F63359757B378 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3EA8E0CA2EC67B91AD9ABBBE /* FlightRenderer.swift in Sources */,
+				3141691D7E08B047905A11D5 /* FlightView.swift in Sources */,
+				7E64FB83FD1ABE2E8D8D416D /* Session.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4F133C964965032C146A2A77 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3420F0B11D72EFA5B18AEEC4 /* FlightTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		60711A311A54BAE24C7D2221 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				77B6D69AC9B756FC655FB4F2 /* FlightRenderer.swift in Sources */,
+				6F3DD1215377AC473588742D /* FrameExporter.swift in Sources */,
+				939706B743772678F8BC4C8D /* MetalSurfaceView.swift in Sources */,
+				F712890BEA86BA4A47B06F73 /* ViewerApp.swift in Sources */,
+				CE9F36895DC0B5C53F17A7C8 /* ViewerModel.swift in Sources */,
+				C8072EE5DDE39AF14B6F6DAB /* ViewerRootView.swift in Sources */,
+				D390D085D2B025DD35A7B7DE /* ViewerWindowBridge.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		31BA5687149756C553C78AE8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 35F905B2DFB327AB4780F30B /* Farpoint */;
+			targetProxy = D41B09E01D922512EA3AD979 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		611D1C75176C1255C4296043 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Brand;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TV/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		9237A2A1F6C80BD3AE810479 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Brand;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TV/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+		A88B9F203A97EA313A621714 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = codes.v1be.farpoint.uitests;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_TARGET_NAME = Farpoint;
+			};
+			name = Debug;
+		};
+		B6EBD8CBE21F6BB669AF0036 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Viewer/Viewer.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_NAME = Farpoint;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		C0010A0CB08DBF3B222E4470 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Viewer/Viewer.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_NAME = Farpoint;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		DF79595747A8FBD0D2E6B048 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Farpoint;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = codes.v1be.farpoint;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Release;
+		};
+		E7A193F2E37E23A70C39B7CC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = codes.v1be.farpoint.uitests;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_TARGET_NAME = Farpoint;
+			};
+			name = Release;
+		};
+		F3AED9345FEC5D6C2331C1D7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Farpoint;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = codes.v1be.farpoint;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3AD17E40B5C8AA84730E56C8 /* Build configuration list for PBXProject "Farpoint" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F3AED9345FEC5D6C2331C1D7 /* Debug */,
+				DF79595747A8FBD0D2E6B048 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6E92157A10BE554037091F0D /* Build configuration list for PBXNativeTarget "Farpoint" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9237A2A1F6C80BD3AE810479 /* Debug */,
+				611D1C75176C1255C4296043 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		84E5A02BB62E51C880216227 /* Build configuration list for PBXNativeTarget "FarpointMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B6EBD8CBE21F6BB669AF0036 /* Debug */,
+				C0010A0CB08DBF3B222E4470 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C29A02D62E36A00CA2398D10 /* Build configuration list for PBXNativeTarget "FarpointUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A88B9F203A97EA313A621714 /* Debug */,
+				E7A193F2E37E23A70C39B7CC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 623A75516154D80159F4FF8D /* Project object */;
+}
