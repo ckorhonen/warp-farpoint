@@ -1,6 +1,6 @@
 # Farpoint
 
-Fly toward a distant sun through dark blue clouds. Streams of starlight break into uneven bursts and sweep past from different angles.
+Fly toward a small sun through shifting blue and copper clouds. Dark banks of dust drift across the light as bursts of stars sweep past.
 
 ![Farpoint rendered in Metal](Docs/preview.jpg)
 

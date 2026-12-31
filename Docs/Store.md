@@ -2,7 +2,7 @@
 
 **Steer toward a distant sun**
 
-Fly toward a distant sun through dark blue clouds. Streams of starlight break into uneven bursts and sweep past from different angles. Choose a steady guide star, watch its disk expand as you approach, or move into the shadow of an eclipse.
+Fly toward a small sun through shifting blue and copper clouds. Dark banks of dust drift across the light as bursts of stars sweep past. Choose a steady guide star, watch its disk expand as you approach, or move into the shadow of an eclipse.
 
 Each frame is drawn live on your device. On Apple TV, press the center of the remote to choose a preset or fine-tune speed, light and color. Start a sleep timer for a quiet wind-down. On Mac, use full screen for an uninterrupted view, or pause and save a frame as a PNG.
 

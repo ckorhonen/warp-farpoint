@@ -26,9 +26,8 @@ float3 finishColor(float3 rgb, constant FlightUniforms &u) {
 vertex float4 skyVertex(uint v [[vertex_id]]) {
     return float4(float2(v == 1 ? 3. : -1., v == 2 ? 3. : -1.), 0., 1.);
 }
-// Farpoint is a first-person frame-shift corridor: quiet blue/green dust,
-// sparse stars that acquire a short radial smear, and a warm destination that
-// grows only in Approach/Eclipse. It is procedural and contains no scene art.
+// Turbulent blue gas, dark dust, a warm destination and grouped star trails.
+// The three destination modes share the same foreground weather.
 
 float2 fpNoise(texture2d<float> n, float2 p) {
     float2 f = fract(p);
@@ -66,18 +65,6 @@ float2 fpFocus(float t) {
                                          cos(t * 0.43));
 }
 
-// A jump phase with a dark throat and broken bands of light. Each depth layer
-// twists at a slightly different rate, so the field keeps its forward axis
-// while avoiding a repeated radial texture.
-float2 fpVortex(float2 p, float t, float scale) {
-    float r = length(p);
-    float a = atan2(p.y, p.x);
-    float twist = scale * (0.72 * sin(t * 0.33 + r * 7.8)
-                         + 0.31 * sin(t * 0.71 - r * 19.0)
-                         + 0.17 * sin(t * 1.23 + a * 3.0));
-    return float2(cos(a + twist), sin(a + twist)) * r;
-}
-
 fragment half4 skyFragment(float4 pos [[position]],
                            constant FlightUniforms &u [[buffer(0)]],
                            texture2d<float> noise [[texture(1)]]) {
@@ -88,60 +75,47 @@ fragment half4 skyFragment(float4 pos [[position]],
     float2x2 tumble = float2x2(float2(cos(t * 0.041), -sin(t * 0.041)),
                                float2(sin(t * 0.041),  cos(t * 0.041)));
 
-    // Eight depth slices give the gas parallax without a radial “painted on”
-    // pattern. Near slices are broad and soft; distant slices are fine and
-    // faint. The camera advances through them continuously.
-    float travel = t * 1.83 + .195*sin(1.95*t);
-    float3 c = float3(0.0008, 0.0017, 0.004);
-    for (int i = 0; i < 8; ++i) {
-        float plane = floor(travel) + float(8 - i);
-        float z = plane - travel;
-        float scale = 0.22 + 0.285 * z;
-        float2 warp = fpEddy(noise, p * (1.75 + .17 * z) + float2(t * .13 + plane * .71, -t * .09 - plane * .53));
-        float2 q = tumble * (p * scale + drift * (0.5 + 0.1 * z) + warp * (.082 + .024 * z));
-        q += .075 * fpEddy(noise, q * 3.1 + float2(-t*.21, t*.17));
-        float2 origin = fmod(plane * float2(31.7, -47.9),256.) + float2(t * 0.021, -t * 0.013);
-        float2 broad = fpEddy(noise, q * 0.72 + origin);
-        float2 mid = fpEddy(noise, q * 2.30 + origin.yx * 0.73 + broad * 0.42);
-        float2 strand = q * 6.10 + origin * 0.37 + mid * 0.55;
-        float2 fine = fpNoise(noise, strand) + 0.48 * fpNoise(noise, strand * 2.15);
-
-        float mass = 0.62 * broad.x + 0.47 * mid.y + 0.26 * fine.x;
-        float lane = smoothstep(-0.10, 0.26, mass + 0.24 * sin(q.x * 2.4 + q.y * 1.6));
-        float filament = exp2(-17.0 * abs(mid.x + 0.30 * fine.y + 0.19 * broad.y));
-        float fold = exp2(-8.0 * abs(broad.y - 0.35 * mid.x));
-        float bright = lane * (0.33 + 0.39 * filament + 0.21 * fold);
-
-        float3 blue = mix(float3(0.011, 0.035, 0.083),
-                          float3(0.025, 0.115, 0.185),
-                          smoothstep(-0.20, 0.30, broad.y + 0.35 * mid.x));
-        float teal = smoothstep(0.02, 0.55, mid.y - 0.25 * broad.x + 0.18 * fine.x);
-        blue = mix(blue, float3(0.027, 0.145, 0.135), teal * 0.72);
-        float amber = smoothstep(0.24, 0.67, broad.x + 0.38 * mid.y + 0.12 * fine.x);
-        float3 color = mix(blue, float3(0.271, 0.122, 0.068), amber * 0.56);
-        color += float3(0.085, 0.026, 0.006) * filament * amber;
-        color *= 0.78 + 0.22 * smoothstep(-0.25, 0.45, fine.y);
-
-        // Fade at the slice limits and leave the optical axis a little darker
-        // so the destination remains readable through the gas.
-        float slice = smoothstep(0.07, 0.70, z) * (1.0 - smoothstep(6.3, 8.0, z));
-        float axis = smoothstep(0.018, 0.19, length(q));
-        float depth = slice * (0.035 + 0.50 * bright) * (0.42 + 0.58 * axis);
-        c = mix(c, c + color * (0.31 + 1.12 * bright), saturate(depth));
+    // Advect blue gas in depth. Each sheet expands and deforms as the
+    // camera approaches, with its own scattering, dust and back lighting.
+    float travel=t*1.55+.15*sin(1.6*t);
+    float radiusFromSun=length(p);
+    float3 c=float3(.006,.013,.026);
+    for (int i=0; i<6; ++i) {
+        float plane=floor(travel)+float(6-i);
+        float z=plane-travel;
+        float2 salt=fmod(plane*float2(37.7,57.9),256.);
+        float2 wind=fpNoise(noise,salt);
+        float2 uv=tumble*(p*(.67+.64*z)+drift)+salt+(z-2.7)*wind*.33;
+        float2 eddy=fpEddy(noise,uv*1.12+float2(.081*t,-.09*t));
+        float2 roll=fpEddy(noise,uv*2.43+.71*eddy+wind*.64*z);
+        float2 billow=fpEddy(noise,uv*.94+1.08*eddy+.37*roll);
+        float2 fiber=fpEddy(noise,uv*4.63+2.*billow+.86*roll);
+        float gas=.68*billow.x+.44*eddy.y+.35*roll.y+.13*fiber.x;
+        float layer=smoothstep(.0,1.28,z)*(1.-smoothstep(4.1,6.,z));
+        float dust=smoothstep(.05,.37,-gas+.23*eddy.x);
+        float fade=smoothstep(0.,.56,radiusFromSun+.26*eddy.x+.1*roll.y);
+        float rim=exp2(-abs(gas-.105)*13.);
+        float scattered=smoothstep(-.071,.585,gas+.19*billow.y)*(.74+.55*roll.x+.48*fiber.x);
+        float cold=smoothstep(-.28,.38,billow.y+.6*wind.y);
+        float copper=smoothstep(.27,.68,eddy.x+.42*roll.x+.54*wind.x);
+        float3 radiance=mix(float3(.045,.104,.285),float3(.031,.258,.424),cold);
+        radiance=mix(radiance,float3(.46,.191,.085),.94*copper);
+        float3 glow=radiance*(.036+.89*scattered+.195*rim*(.56+eddy.y));
+        c=c*(1.-dust*layer*.71)+glow*(.29+.71*fade)*layer;
     }
 
-    // A low-contrast continuous veil prevents the slices from reading as
-    // separate cards at wide aspect ratios.
-    float2 veil = fpEddy(noise, tumble * (p * 1.23 + drift) + float2(t * 0.018, -t * 0.011));
-    float veilMass = smoothstep(-0.20, 0.34, veil.x + 0.30 * veil.y);
-    float2 vortex = fpVortex(p * 3.4, t, 0.22);
-    float radial = length(p);
-    float irregular = fpNoise(noise, vortex * 3.9 + float2(t*.27, -t*.19)).x;
-    float shock = powr(saturate(.46 + .71 * veil.x + .37 * veil.y + .25 * irregular), 4.0)
-                * smoothstep(.045, .90, radial) * (1.0 - .45 * smoothstep(.86, 1.24, radial));
-    c += veilMass * float3(0.005, 0.014, 0.032);
-    c += float3(.10, .17, .23) * shock * (0.52 + .48 * sin(t * 1.7 + vortex.x * 4.0));
-    c *= 1.0 - 0.22 * smoothstep(0.55, 1.12, length(p * float2(0.82, 1.0)));
+    // A closer, optically dense bank drifts across the flight path.
+    // Exposed edges pick up light and the folds behind them fall into shadow.
+    float2 front=tumble*p*1.64+float2(t*.35+.14*sin(t*.64),-.197*t);
+    float2 swirls=fpEddy(noise,front*1.9+drift*4.);
+    float2 creases=fpEddy(noise,front*3.92+swirls*1.25+float2(.16*t,-.22*t));
+    float2 cloud=fpEddy(noise,front+swirls*.41+creases*.19);
+    float fog=cloud.x+.32*swirls.y+.14*creases.x+.081*sin(1.45*t);
+    float dark=smoothstep(.124,.409,fog);
+    float rim=exp2(-abs(fog-.048)*14.)*smoothstep(-.24,.39,creases.y+.32*swirls.x);
+    c+=rim*float3(.024,.066,.111)*(.74+.61*cloud.y);
+    c*=1.-.945*dark;
+    c*=1.-.22*smoothstep(.57,1.26,radiusFromSun);
 
     // Destination contract: Distant is a pinprick, Approach expands toward a
     // warm textured star, and Eclipse retains the corona around an occulting
@@ -166,7 +140,8 @@ fragment half4 skyFragment(float4 pos [[position]],
     }
     float disk = 1.0 - smoothstep(0.985, 1.015, d);
     if (u.mode == 0u) disk = 1.0 - smoothstep(0.62, 1.12, d);
-    c = mix(c + halo * u.glow, sun, disk);
+    // Dust scatters part of the halo, leaving the navigation star visible.
+    c = mix(c + halo * u.glow * (1. - .63 * dark), sun, disk);
     if (u.mode == 2u) {
         float occult = length(p - float2(0.004 * sin(t * 0.51), 0.002));
         c *= smoothstep(0.066, 0.070, occult);
