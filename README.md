@@ -1,12 +1,24 @@
 # Farpoint
 
-A solitary sun leads you through a corridor of smoke, dust and fine starlight. Sheets of deep blue gas sweep past on either side.
+Fly into rolling blue and copper clouds. Dark folds open around you, and the nearest wisps curl past as you approach a small sun.
 
-![Farpoint rendered in Metal](Docs/preview.jpg)
+**[Download Farpoint for macOS](https://github.com/ckorhonen/warp-farpoint/releases/latest/download/farpoint-macOS.zip)** · [Watch 1.0 (MP4)](https://github.com/ckorhonen/warp-farpoint/releases/latest/download/farpoint-1080p60.mp4) · [Disk image and checksums](https://github.com/ckorhonen/warp-farpoint/releases/latest)
 
-## Mac screen saver
+**[Watch 1.1 (MP4)](https://github.com/ckorhonen/warp-farpoint/releases/download/mac-v1.1.0-rc.6/farpoint-1080p60.mp4)** · [Download the 1.1 preview](https://github.com/ckorhonen/warp-farpoint/releases/tag/mac-v1.1.0-rc.6) · The image below shows this version.
 
-Run `./build.sh` on a Mac with the Xcode command line tools. Open **Output/Farpoint.saver** to install for your account, then select **Farpoint** in Screen Saver settings. The universal binary requires a Metal-capable Mac running macOS 13 or later. Local builds use an ad hoc signature.
+[![Farpoint rendered in Metal. Watch the 15-second preview.](Docs/preview.jpg)](https://github.com/ckorhonen/warp-farpoint/releases/download/mac-v1.1.0-rc.6/farpoint-1080p60.mp4)
+
+[Build checks](Docs/Verification.md) · [Apple TV controls](#apple-tv) · [Mac viewer](#mac-viewer)
+
+## Install on Mac
+
+Unzip **farpoint-macOS.zip** and double-click **Farpoint.saver**. Choose **Install for this user** if prompted, then select **Farpoint** in System Settings under Screen Saver. The download is signed and notarized for Apple silicon and Intel Macs with Metal on macOS 13 or later.
+
+To uninstall, select a different screen saver and remove `Farpoint.saver` from `~/Library/Screen Savers/`.
+
+## Build the Mac screen saver
+
+Run `./build.sh` on a Mac with the Xcode command line tools. Open **Output/Farpoint.saver** to install for your account, then select **Farpoint** in Screen Saver settings. Local builds use an ad hoc signature.
 
 Run the offscreen preview, resize, pause and resume tests with the following command.
 
@@ -43,8 +55,51 @@ The **FarpointMac** scheme builds the separate sandboxed viewer on macOS 14 or l
 
 All three targets load the same [Metal source](Resources/Flight.msl). Frames are generated locally. No video, network services, audio, analytics or account is required.
 
-The original Warp Drive macOS host is covered by [the upstream MIT notice](Mac-LICENSE). All other rights reserved. See [security reporting](SECURITY.md).
+This project is licensed under the [MIT License](LICENSE). The original Warp Drive macOS host notice remains in [Mac-LICENSE](Mac-LICENSE). See [security reporting](SECURITY.md).
 
 ## Viewer checks
 
 Run `./Tools/CheckViewer.sh` on a Mac with Metal. It builds the Swift renderer, exercises all three modes in a hidden window and saves the resulting PNG files under `build/ViewerCheck/`. See [store copy and review instructions](Docs/Store.md).
+
+<!-- BEGIN FLIGHT GALLERY -->
+## The other flights
+
+<div align="center">
+<table>
+<tr>
+<td align="center" valign="top" width="33%">
+<a href="https://github.com/ckorhonen/warp-drive">
+<img src="Docs/Flights/warp-drive.jpg" width="240" alt="Warp Drive preview — Blue and amber starlight streaming toward a glowing horizon">
+<br><strong>Warp Drive</strong></a>
+</td>
+<td align="center" valign="top" width="33%">
+<a href="https://github.com/ckorhonen/warp-blueshift">
+<img src="Docs/Flights/blueshift.jpg" width="240" alt="Blueshift preview — Blue clouds curling around a white opening">
+<br><strong>Blueshift</strong></a>
+</td>
+<td align="center" valign="top" width="33%">
+<a href="https://github.com/ckorhonen/warp-crimson-drift">
+<img src="Docs/Flights/crimson-drift.jpg" width="240" alt="Crimson Drift preview — Scarlet clouds with dark pockets and distant lightning">
+<br><strong>Crimson Drift</strong></a>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%">
+<a href="https://github.com/ckorhonen/warp-emberfall">
+<img src="Docs/Flights/emberfall.jpg" width="240" alt="Emberfall preview — A rolling storm of glowing fragments and hot cinders">
+<br><strong>Emberfall</strong></a>
+</td>
+<td align="center" valign="top" width="33%">
+<a href="https://github.com/ckorhonen/warp-slipstream">
+<img src="Docs/Flights/slipstream.jpg" width="240" alt="Slipstream preview — Blue shafts of light bending through a turning current">
+<br><strong>Slipstream</strong></a>
+</td>
+<td align="center" valign="top" width="33%">
+<a href="https://github.com/ckorhonen/warp-prism-run">
+<img src="Docs/Flights/prism-run.jpg" width="240" alt="Prism Run preview — Fine white stars with restrained spectral edges on long trails">
+<br><strong>Prism Run</strong></a>
+</td>
+</tr>
+</table>
+</div>
+<!-- END FLIGHT GALLERY -->
