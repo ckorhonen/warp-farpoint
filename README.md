@@ -1,6 +1,6 @@
 # Farpoint
 
-Fly toward a warm sun through drifting blue and copper dust. Close clouds open around you while distant stars stay nearly still.
+Fly toward a distant sun as blue and copper clouds open around it. Fine points of starlight slide past slowly until a closer star cuts across the view.
 
 ![Farpoint rendered in Metal](Docs/preview.jpg)
 
