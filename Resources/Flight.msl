@@ -73,7 +73,7 @@ fragment half4 skyFragment(float4 pos [[position]],
     float2 p = (pos.xy - u.resolution * focus) / min(u.resolution.x, u.resolution.y);
     // Fixed parcels in the flight volume. As each distance z closes, a ray
     // spans less of the cloud in world space and its detail grows on screen.
-    float travel=t*1.83+.21*sin(1.32*t);
+    float travel=t*2.09+.36*sin(1.32*t)+.112*sin(2.53*t);
     float radiusFromSun=length(p);
     float3 c=float3(.006,.013,.026);
     float dark=0.;
@@ -106,17 +106,20 @@ fragment half4 skyFragment(float4 pos [[position]],
         float rim=exp2(-abs(gas-.105)*13.);
         float scattered=smoothstep(-.071,.585,gas+.19*billow.y)*(.74+.55*roll.x+.48*fiber.x);
         float cold=smoothstep(-.28,.38,billow.y+.6*wind.y);
-        float copper=smoothstep(.27,.68,eddy.x+.42*roll.x+.54*wind.x);
-        float3 radiance=mix(float3(.045,.104,.285),float3(.031,.258,.424),cold);
-        radiance=mix(radiance,float3(.46,.191,.085),.94*copper);
+        float copper=smoothstep(.205,.64,eddy.x+.42*roll.x+.54*wind.x);
+        float3 radiance=mix(float3(.054,.088,.173),float3(.06,.184,.272),cold);
+        radiance=mix(radiance,float3(.322,.167,.093),.88*copper);
         float silver=exp2(-abs(gas-.021)*22.)*smoothstep(-.3,.49,roll.x+.54*fiber.y);
         float3 glow=radiance*(.029+.73*scattered+.197*rim*(.56+eddy.y));
         glow+=float3(.057,.092,.139)*silver*approach;
-        float extinction=layer*dust*(.62+.33*approach);
+        // A dense fold can briefly hide the far bank while the guide star
+        // stays visible through the central haze.
+        float extinction=layer*dust*(.65+.34*approach);
         c=c*(1.-extinction)+glow*(.29+.71*fade)*layer;
         dark+=extinction*approach*(1.-dark);
     }
-    c*=1.-.22*smoothstep(.57,1.26,radiusFromSun);
+    float window=.5+.5*sin(.83*t+.78*sin(.59*t));
+    c*=(.705+.335*window)*(1.-.26*smoothstep(.57,1.26,radiusFromSun));
 
     // Destination contract: Distant is a pinprick, Approach expands toward a
     // warm textured star, and Eclipse retains the corona around an occulting
@@ -186,9 +189,12 @@ vertex Light starVertex(uint v [[vertex_id]], uint i [[instance_id]],constant Fl
     if(spray) r*=.52+1.21*fpHash(seed+7u);
     float lum=(.175+.84*base)*smoothstep(.018,.20,age)*(1.-smoothstep(.87,1.,age));
     lum*=.77+.23*sin(t*(1.2+fpHash(seed+4u)*2.3)+fpHash(seed+10u)*6.28);
-    if(spray) lum*=.27+.94*powr(fpHash(group+7u),1.36);
+    if(spray) lum*=.19+1.04*powr(fpHash(group+7u),1.62);
+    // Uneven bursts leave space between fast passes.
+    float shower=.5+.5*sin(2.27*t+.83*sin(1.29*t));
+    if (fast) lum*=mix(.48,1.04,smoothstep(.13,.87,shower));
     float width=size*(fast?(.00054+.0023*r*base):(.00058+.00078*base));
-    float exposure=spray?mix(.024,.227,fpHash(seed+2u)):mix(.18,.53,fpHash(seed+2u));
+    float exposure=spray?mix(.024,.227,fpHash(seed+2u)):mix(.116,.375,fpHash(seed+2u));
     float dist=fast?size*r*exposure:.001;
     float reach=max(2.,width*5.2);
     float2 corner=float2(float(v&1u),float(v>>1u)*2.-1.);
